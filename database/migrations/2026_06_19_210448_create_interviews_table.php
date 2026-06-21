@@ -17,7 +17,7 @@ return new class extends Migration
             $table->timestamp('scheduled_at');
             $table->string('type');
             $table->text('notes')->nullable();
-            $table->string('result');
+            $table->string('result')->nullable();
             $table->timestamps();
         });
     }
