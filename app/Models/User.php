@@ -30,8 +30,18 @@ class User extends Authenticatable
         ];
     }
 
-        public function roles()
+    public function roles()
     {
         return $this->belongsToMany(Role::class,'role_user','user_id','role_id');
+    }
+
+    public function candidate()
+    {
+        return $this->hasOne(CandidateProfile::class,'user_id','id');
+    }
+
+    public function recruiter()
+    {
+        return $this->hasOne(RecruiterProfile::class,'user_id','id');
     }
 }
